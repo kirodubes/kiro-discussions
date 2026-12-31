@@ -1,276 +1,289 @@
 <!doctype html>
-<html lang="en">
+<!-- Made by build.py in small-websites from sites/kiro-discussions.html: edit that, not this file. -->
+<html lang="en" class="scroll-smooth scroll-pt-20">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kiro Discussions &mdash; ideas &amp; suggestions for Kiro</title>
-    <meta name="description" content="The community space for Kiro ideas and suggestions. Suggest a feature, upvote the ones you want most, and help decide what gets built next. Powered by GitHub Discussions." />
+    <title>Kiro Discussions: ask, suggest, answer</title>
+    <meta name="description" content="The meeting place of Kiro and KiroTux. Ask a question, share an idea, or help somebody else. Reading needs no account." />
     <meta name="theme-color" content="#0f172a" />
-
-    <!-- Favicons (shared Kiro branding) -->
-    <link rel="icon" href="assets/branding/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/branding/favicon-192.png" />
-    <link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png" />
-
+    <link rel="icon" type="image/png" href="assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/branding/favicon-192.png" />
     <!-- Open Graph / Twitter Card -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kirodubes.github.io/kiro-discussions/" />
-    <meta property="og:title" content="Kiro Discussions — ideas & suggestions for Kiro" />
-    <meta property="og:description" content="Suggest a feature, upvote the ones you want, and help decide what gets built next. The community space behind Kiro." />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Kiro Discussions — ideas & suggestions for Kiro" />
-    <meta name="twitter:description" content="Help shape Kiro — ideas & suggestions, by the community." />
-
-    <!-- ============================================================
-         Accent palette — visitor-switchable (mirrors kiro-website).
-         Default is DEFAULT_ACCENT below; visitors override it via the
-         swatch row in the header and the choice persists in localStorage.
-         The CSS tokens (--accent-200..500) live in css/style.css.
-         ============================================================ -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://kirodubes.github.io/kiro-discussions/" />
+    <meta property="og:title"       content="Kiro Discussions: ask, suggest, answer" />
+    <meta property="og:description" content="The meeting place of Kiro and KiroTux. Ask a question, share an idea, or help somebody else. Reading needs no account." />
+    <meta property="og:image"       content="https://kirodubes.github.io/kiro-discussions/assets/branding/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card"        content="summary_large_image" />
+    <link rel="canonical" href="https://kirodubes.github.io/kiro-discussions/" />
+    <link rel="stylesheet" href="dist/tailwind.css" />
+    <!-- Before the first paint: colours, dark or light, and accessibility choices of this visitor. The rest is in assets/js/site.js -->
     <script>
-      const DEFAULT_ACCENT = 'sky';
+      const DEFAULT_ACCENT = 'gold';
 
-      // RGB triplets (space-separated) — required by rgb(... / <alpha>) usage.
       const PALETTES = {
-        sky:     { 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
-        gold:    { 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
-        emerald: { 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
-        violet:  { 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
-        rose:    { 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        sky:     { ink: '#075985', 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
+        gold:    { ink: '#92400e', 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
+        emerald: { ink: '#065f46', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
+        violet:  { ink: '#5b21b6', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
+        rose:    { ink: '#9f1239', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        orange:  { ink: '#9a3412', 200: '254 215 170', 300: '253 186 116', 400: '251 146 60',  500: '249 115 22' },
+        lime:    { ink: '#3f6212', 200: '217 249 157', 300: '190 242 100', 400: '163 230 53',  500: '132 204 22' },
+        cyan:    { ink: '#155e75', 200: '165 243 252', 300: '103 232 249', 400: '34 211 238',  500: '6 182 212'  },
+        pink:    { ink: '#9d174d', 200: '251 207 232', 300: '249 168 212', 400: '244 114 182', 500: '236 72 153' },
+        silver:  { ink: '#334155', 200: '241 245 249', 300: '226 232 240', 400: '203 213 225', 500: '148 163 184' },
+        dawn:    { ink: '#3f4a66', 200: '211 218 235', 300: '178 188 214', 400: '143 156 191', 500: '86 98 130'   }, // the colour of the Arc-Dawn theme
+        mauve:   { ink: '#574466', 200: '226 215 234', 300: '203 186 215', 400: '178 156 194', 500: '115 95 130'  },
       };
+
+      const DEEP = ['dawn', 'mauve']; // dark colours: white text on a filled button, see css/style.css
 
       function applyAccent(name) {
         const p = PALETTES[name];
         if (!p) return;
         for (const [k, v] of Object.entries(p)) {
-          document.documentElement.style.setProperty(`--accent-${k}`, v);
+          document.documentElement.style.setProperty(`--accent-${k}`, v); // --accent-ink = accent as text in the light look
         }
+        document.documentElement.classList.toggle('accent-deep', DEEP.includes(name));
         try { localStorage.setItem('kiro-accent', name); } catch (e) { /* private mode */ }
         document.querySelectorAll('[data-accent]').forEach(btn => {
           btn.setAttribute('aria-pressed', btn.dataset.accent === name ? 'true' : 'false');
         });
       }
-
-      // Boot before paint so colors don't flash: localStorage > default.
-      const saved = (() => { try { return localStorage.getItem('kiro-accent'); } catch (e) { return null; } })();
-      applyAccent(saved && PALETTES[saved] ? saved : DEFAULT_ACCENT);
-
-      // Click delegation — accent swatches.
-      document.addEventListener('click', e => {
-        const accentBtn = e.target.closest('[data-accent]');
-        if (accentBtn) { applyAccent(accentBtn.dataset.accent); }
-      });
+      (function () {
+        const root = document.documentElement;
+        const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        const saved = read('kiro-accent');
+        applyAccent(PALETTES[saved] ? saved : DEFAULT_ACCENT);
+        // Dark is the first look, as on kiroproject.be; light only when the visitor chose the sun.
+        if (read('kiro-theme') === 'light') root.classList.add('light');
+        if (read('kiro-a11y-large') === '1') root.classList.add('a11y-large');
+        if (read('kiro-a11y-contrast') === '1') root.classList.add('a11y-contrast');
+      })();
     </script>
-
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <!-- ── Header ───────────────────────────────────────────────── -->
-    <header class="site-header">
-      <div class="container header-bar">
-        <a href="/kiro-discussions/" class="brand" aria-label="Kiro Discussions home">
-          <img src="assets/branding/logo.png" alt="" width="28" height="28" />
-          <span>Kiro Discussions</span>
-        </a>
-        <div class="header-right">
-          <nav class="nav" aria-label="Primary">
-            <a href="#how">How it works</a>
-            <a href="#categories">Categories</a>
-            <a href="#guidelines">Guidelines</a>
-            <a href="#reach">Reach us</a>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950">
+      Skip to content
+    </a>
+    <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="inline-flex shrink-0 items-center gap-2 text-xl font-semibold tracking-tight text-white" aria-label="Kiro Discussions home">
+            <img src="assets/branding/logo-96.webp" alt="" class="h-8 w-8 object-contain" width="32" height="32" />
+            <span class="hidden sm:inline lg:hidden xl:inline">Kiro Discussions</span>
+          </a>
+          <nav aria-label="Main menu" class="hidden gap-6 whitespace-nowrap text-base text-slate-300 lg:flex">
+            <a href="#how" class="hover:text-white">How it works</a>
+            <a href="#where" class="hover:text-white">Where to post</a>
+            <a href="#rules" class="hover:text-white">House rules</a>
+            <a href="https://kiroproject.be" class="hover:text-white">Kiro</a>
           </nav>
-
-          <div class="support" aria-label="Support Erik Dubois">
-            <a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-sponsor" aria-label="Sponsor on GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span class="label">Sponsor</span>
-            </a>
-            <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-kofi" aria-label="Support on Ko-fi">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M16 11h2a3 3 0 0 1 0 6h-2"/><path d="M8 4v2"/><path d="M11 3v3"/><path d="M14 4v2"/></svg>
-              <span class="label">Ko-fi</span>
-            </a>
-            <a href="https://www.paypal.me/erikdubois" target="_blank" rel="noopener noreferrer"
-               class="pill pill-paypal" aria-label="Support via PayPal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h3"/></svg>
-              <span class="label">PayPal</span>
-            </a>
-            <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer"
-               class="pill pill-patreon" aria-label="Support on Patreon">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.82 2.41c3.96 0 7.18 3.24 7.18 7.21 0 3.96-3.22 7.18-7.18 7.18-3.97 0-7.21-3.22-7.21-7.18 0-3.97 3.24-7.21 7.21-7.21M2 21.6h3.51V2.41H2V21.6"/></svg>
-              <span class="label">Patreon</span>
-            </a>
-          </div>
-
-          <div class="swatches" role="group" aria-label="Accent color">
-            <button type="button" data-accent="sky"     aria-label="Sky accent"     class="swatch" style="background-color:#38bdf8"></button>
-            <button type="button" data-accent="gold"    aria-label="Gold accent"    class="swatch" style="background-color:#fbbf24"></button>
-            <button type="button" data-accent="emerald" aria-label="Emerald accent" class="swatch" style="background-color:#34d399"></button>
-            <button type="button" data-accent="violet"  aria-label="Violet accent"  class="swatch" style="background-color:#a78bfa"></button>
-            <button type="button" data-accent="rose"    aria-label="Rose accent"    class="swatch" style="background-color:#fb7185"></button>
-          </div>
         </div>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="https://github.com/kirodubes/kiro-discussions/discussions" class="mr-2 hidden rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-accent-400 sm:inline-flex">Open the board</a>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" title="Light or dark"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+            <svg class="kiro-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="kiro-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <!-- Accent palette switcher (collapsed into a menu) -->
+          <div class="relative">
+            <button type="button" data-accent-menu aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+              </svg>
+            </button>
+            <div id="accent-menu" class="absolute right-0 z-50 mt-2 hidden rounded-lg border border-slate-800 bg-slate-900 p-2 shadow-lg shadow-black/30">
+              <div class="grid w-max grid-cols-6 gap-2" role="group" aria-label="Accent color">
+                <button type="button" data-accent="gold"    aria-label="Gold accent"    style="background-color: #fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="orange"  aria-label="Orange accent"  style="background-color: #fb923c" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="rose"    aria-label="Rose accent"    style="background-color: #fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="pink"    aria-label="Pink accent"    style="background-color: #f472b6" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="violet"  aria-label="Violet accent"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="mauve"   aria-label="Mauve accent"   style="background-color: #735f82" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="sky"     aria-label="Sky accent"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="cyan"    aria-label="Cyan accent"    style="background-color: #22d3ee" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="emerald" aria-label="Emerald accent" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="lime"    aria-label="Lime accent"    style="background-color: #a3e635" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="silver"  aria-label="Silver accent"  style="background-color: #cbd5e1" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="dawn"    aria-label="Arc-Dawn accent" style="background-color: #566282" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                  class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-slate-800 lg:hidden">
+        <nav aria-label="Main menu, small screens" class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-3 text-base text-slate-300">
+            <a href="https://github.com/kirodubes/kiro-discussions/discussions" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white font-semibold text-accent-300">Open the board</a>
+            <a href="#how" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">How it works</a>
+            <a href="#where" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Where to post</a>
+            <a href="#rules" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">House rules</a>
+            <a href="https://kiroproject.be" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Kiro</a>
+        </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- ── Hero ───────────────────────────────────────────────── -->
-      <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="container hero-inner">
-          <a href="#how" class="badge">
-            <span class="dot"><span class="ping"></span><span class="core"></span></span>
-            Community &middot; Ideas &amp; suggestions
-          </a>
-          <h1>Help shape <span class="accent">Kiro</span>.</h1>
-          <p class="lead">
-            This is where the Kiro roadmap gets decided. Suggest a feature, upvote the ones you want
-            most, and watch the most-wanted rise to the top. No idea is too small &mdash; a lot of what's
-            in the <strong>Arch Linux Tweak Tool</strong> and the ISO started as someone asking for it.
-          </p>
-          <div class="cta-row">
-            <a href="https://github.com/kirodubes/kiro-discussions/discussions/new?category=ideas" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Share an idea
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a1 1 0 0 1 1 1v8.586l3.293-3.293a1 1 0 1 1 1.414 1.414l-5 5a1 1 0 0 1-1.414 0l-5-5a1 1 0 1 1 1.414-1.414L9 12.586V4a1 1 0 0 1 1-1z" clip-rule="evenodd"/></svg>
-            </a>
-            <a href="https://github.com/kirodubes/kiro-discussions/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Browse the board</a>
+      <section class="mx-auto max-w-7xl px-6 pb-12 pt-14 sm:pt-20">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div>
+            <h1 class="text-5xl font-bold tracking-tight text-white sm:text-6xl">Help shape Kiro.</h1>
+            <p class="mt-6 text-xl text-slate-300">Ask a question, share an idea, or help somebody else. A lot of what is in Kiro today started as somebody asking for it.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="https://github.com/kirodubes/kiro-discussions/discussions" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">Open the board</a><a href="https://github.com/kirodubes/kiro-discussions/discussions/new?category=ideas" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold border border-slate-700 text-white hover:bg-slate-800">Share an idea</a></div>
+            <p class="mt-5 text-slate-300">For everybody who uses <a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Kiro</a> or <a href="https://kiroproject.be/kirotux.html" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">KiroTux</a>, or thinks about it.</p>
+            <p class="mt-1 text-slate-400">Reading needs no account. To write, you need a free GitHub account.</p>
           </div>
-          <p class="hero-foot">Powered by GitHub Discussions &middot; free &middot; reading needs no account</p>
+          <img src="assets/screenshots/kiro-ohmychadwm.webp" alt="Kiro with the Ohmychadwm desktop and the list of keys" width="1600" height="900" fetchpriority="high" class="w-full rounded-2xl border border-slate-800 shadow-2xl shadow-black/30" />
         </div>
       </section>
-
-      <!-- ── How it works ───────────────────────────────────────── -->
-      <section id="how" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">How it works</p>
-          <h2>From a comment to the roadmap</h2>
-          <p class="lead">
-            Three steps. You post, the community votes, and the most-wanted ideas get built &mdash; into
-            the Arch Linux Tweak Tool, the ISO, the themes, or wherever they fit.
-          </p>
-
-          <div class="pkg-grid">
-            <div class="pkg-card">
-              <span class="count">step 1</span>
-              <h3>Post it</h3>
-              <p>Drop your feature request in <b>Ideas</b>, or answer a question in <b>Polls</b>. A sentence is plenty &mdash; describe what you'd like and why.</p>
-            </div>
-            <div class="pkg-card">
-              <span class="count">step 2</span>
-              <h3>Vote it up</h3>
-              <p>Upvote the ideas you want most. The board sorts by votes, so the top of the list is exactly what the community is asking for.</p>
-            </div>
-            <div class="pkg-card">
-              <span class="count">step 3</span>
-              <h3>We build from the top</h3>
-              <p>The roadmap follows demand. The most-wanted ideas get picked up and shipped &mdash; and you'll see them announced back here.</p>
-            </div>
-          </div>
-
-          <div class="cta-row" style="margin-top:2.5rem; justify-content:flex-start;">
-            <a href="https://github.com/kirodubes/kiro-discussions/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open the board &rarr;</a>
-          </div>
+      <section id="how" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">How it works</h2>
+        <ol class="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">1</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Search first</h3><div class="mt-1 text-slate-300"><p>Maybe somebody asked it already, and the answer is there.</p></div></div></li>
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">2</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Write it down</h3><div class="mt-1 text-slate-300"><p>A few sentences are enough: what you want, or what goes wrong, and on which desktop.</p></div></div></li>
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">3</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Vote for what you like</h3><div class="mt-1 text-slate-300"><p>The arrow next to an idea shows us how many people want it.</p></div></div></li>
+        </ol>
+      </section>
+      <section id="where" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Where to post</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Not sure? Take Q&amp;A.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white"><a href="https://github.com/kirodubes/kiro-discussions/discussions/categories/q-a" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Q&amp;A</a></h3><p class="mt-2 text-slate-300">Something does not work, or you wonder how to do it. Mark the answer that helped, so the next person finds it.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white"><a href="https://github.com/kirodubes/kiro-discussions/discussions/categories/ideas" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Ideas</a></h3><p class="mt-2 text-slate-300">Something you would like to see in Kiro, in an app or on this website.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white"><a href="https://github.com/kirodubes/kiro-discussions/discussions/categories/announcements" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Announcements</a></h3><p class="mt-2 text-slate-300">New ISOs and new versions, from us.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white">Your KiroTux desktop</h3><p class="mt-2 text-slate-300">Every desktop has its own place: Plasma, Xfce, Gnome, Cinnamon, Hyprland and all the others.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white"><a href="https://github.com/kirodubes/kiro-discussions/discussions/categories/gaming-tweak-tool" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Gaming Tweak Tool</a> and <a href="https://github.com/kirodubes/kiro-discussions/discussions/categories/kiro-atelier" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Kiro Atelier</a></h3><p class="mt-2 text-slate-300">Each has its own place too, for questions and ideas.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white"><a href="https://github.com/kirodubes/kiro-discussions/discussions/categories/kiro-nixos" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Kiro-NixOS</a></h3><p class="mt-2 text-slate-300">The look of Kiro on NixOS.</p></div>
         </div>
       </section>
-
-      <!-- ── Categories ─────────────────────────────────────────── -->
-      <section id="categories" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Categories</p>
-          <h2>Where things go</h2>
-          <p class="lead">A small, focused set &mdash; so it's always obvious where to post.</p>
-
-          <div class="pkg-grid">
-            <div class="pkg-card">
-              <h3>💡 Ideas</h3>
-              <p>Feature requests you can vote on. The heart of the board &mdash; this is what drives the roadmap.</p>
-            </div>
-            <div class="pkg-card">
-              <h3>🗳️ Polls</h3>
-              <p>We put a question to the community and you choose. Quick way to settle "which of these should we build first?"</p>
-            </div>
-            <div class="pkg-card">
-              <h3>🙌 Show &amp; tell</h3>
-              <p>Share your Kiro setup &mdash; your desktop, your tweaks, your rice. Inspiration for everyone else.</p>
-            </div>
-            <div class="pkg-card">
-              <h3>🙏 Q&amp;A</h3>
-              <p>Ask the community for help and mark the answer that worked. Great for "how do I…" questions.</p>
-            </div>
-          </div>
+      <section id="rules" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">House rules</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Every Linux is a good Linux. Whatever you use, you are welcome here.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white">Be kind</h3><p class="mt-2 text-slate-300">To people, and to other distributions.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white">One subject at a time</h3><p class="mt-2 text-slate-300">It is easier to answer, and easier to find later.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><h3 class="text-xl font-semibold text-white">Tell us about your system</h3><p class="mt-2 text-slate-300">The desktop, and what you did just before it went wrong. Never post a password.</p></div>
         </div>
       </section>
-
-      <!-- ── Guidelines ─────────────────────────────────────────── -->
-      <section id="guidelines" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Guidelines</p>
-          <h2>A good place to be</h2>
-          <p class="lead">
-            Every Linux distro is a good distro. This space is for making <strong>Kiro</strong> better &mdash;
-            never for putting down what you run. Whatever you're on, you're welcome here.
-          </p>
-
-          <div class="note">
-            <b>A few house rules:</b>
-            <ul style="margin:0.6rem 0 0; padding-left:1.2rem;">
-              <li>Be kind and respectful &mdash; to people and to other distros.</li>
-              <li>Search before you post, then upvote instead of duplicating.</li>
-              <li>This is for ideas &amp; suggestions. Found a bug? Open it on the matching code repo, not here.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── Reach us ───────────────────────────────────────────── -->
-      <section id="reach" class="section">
-        <div class="container section-inner">
-          <p class="eyebrow">Reach us</p>
-          <h2>For everything that isn't an idea</h2>
-          <p class="lead">
-            Want to say hello, ask a longer question, or support the work? The best ways to reach us:
-          </p>
-
-          <div class="pkg-grid">
-            <div class="pkg-card">
-              <h3>YouTube</h3>
-              <p>Leave a comment under any video &mdash; it's the most reliable way to get a reply.</p>
-              <div class="cta-row" style="margin-top:1.2rem; justify-content:flex-start;">
-                <a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit the channel &rarr;</a>
-              </div>
-            </div>
-            <div class="pkg-card">
-              <h3>Patreon</h3>
-              <p>Follow along, get closer to the work, and help keep Kiro free for everyone.</p>
-              <div class="cta-row" style="margin-top:1.2rem; justify-content:flex-start;">
-                <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit Patreon &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <p class="hero-foot" style="margin-top:2rem;">More about Kiro &middot; <a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer">kiroproject.be</a></p>
-        </div>
+      <section class="mx-auto max-w-7xl scroll-mt-20 px-6 pb-20 pt-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Rather say it somewhere else?</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">A comment below one of our videos works too. And the wiki has the answer to many questions.</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="https://kiroproject.be/wiki/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold border border-slate-700 text-white hover:bg-slate-800">Read the wiki</a><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold border border-slate-700 text-white hover:bg-slate-800">YouTube channel</a></div>
       </section>
     </main>
 
-    <!-- ── Footer ───────────────────────────────────────────────── -->
-    <!-- KIRO:FOOTER START — managed by Kiro-HQ/propagate-web-shared.sh; do not edit by hand -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>&copy; 2026 kiro-discussions &middot; Built by Erik Dubois</span>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer">kiroproject.be</a>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <span class="footer-sep">&middot;</span>
-        <a href="https://github.com/kirodubes/kiro-discussions/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-7xl px-6 py-12">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <a href="index.html" class="inline-flex items-center gap-2" aria-label="Kiro Discussions home">
+              <img src="assets/branding/logo-96.webp" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
+              <span class="text-lg font-semibold tracking-tight text-white">Kiro Discussions</span>
+            </a>
+            <p class="mt-3 text-sm text-slate-400">The meeting place of Kiro and KiroTux. By Erik Dubois.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white">On this page</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="#how" class="hover:text-white">How it works</a></li>
+            <li><a href="#where" class="hover:text-white">Where to post</a></li>
+            <li><a href="#rules" class="hover:text-white">House rules</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">More from us</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">Kiro</a></li>
+              <li><a href="https://kiroproject.be/kirotux.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">KiroTux</a></li>
+              <li><a href="https://kirodubes.github.io/ohmychadwm/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ohmychadwm</a></li>
+              <li><a href="https://kirodubes.github.io/archlinux-tweak-tool/" target="_blank" rel="noopener noreferrer" class="hover:text-white">ArchLinux Tweak Tool</a></li>
+              <li><a href="https://www.erikdubois.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">erikdubois.be</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Follow and support</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://github.com/kirodubes/kiro-discussions" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a></li>
+              <li><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">YouTube</a></li>
+              <li><a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ko-fi</a></li>
+              <li><a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="hover:text-white">Patreon</a></li>
+              <li><a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Sponsors</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">&copy; 2026 Erik Dubois &middot; Kiro Discussions</div>
       </div>
     </footer>
-    <!-- KIRO:FOOTER END -->
+
+    <!-- Back to top -->
+    <button type="button" data-back-to-top aria-label="Back to top" style="display:none"
+            class="fixed bottom-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+
+    <!-- Accessibility controls (floating) -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button type="button" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/>
+        </svg>
+      </button>
+      <div id="a11y-menu" class="absolute bottom-14 right-0 hidden w-56 rounded-xl border border-slate-800 bg-slate-900 p-3 shadow-xl shadow-black/40">
+        <p class="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-accent-400">Accessibility</p>
+        <button type="button" data-a11y-toggle="large" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Larger text</span><span data-a11y-state class="text-xs font-medium text-slate-400">Off</span>
+        </button>
+        <button type="button" data-a11y-toggle="contrast" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>High contrast</span><span data-a11y-state class="text-xs font-medium text-slate-400">Off</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Picture viewer -->
+    <div id="zoom-overlay"
+         role="dialog" aria-modal="true" aria-label="Image preview"
+         class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm">
+      <!-- Close on backdrop click -->
+      <div class="absolute inset-0 cursor-zoom-out" id="zoom-backdrop"></div>
+      <!-- Image -->
+      <img id="zoom-image" src="" alt=""
+           class="relative m-auto block max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl shadow-black/50 select-none pointer-events-none" />
+      <!-- Prev -->
+      <button type="button" id="zoom-prev" aria-label="Previous image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <!-- Next -->
+      <button type="button" id="zoom-next" aria-label="Next image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+      <!-- Close -->
+      <button type="button" id="zoom-close" aria-label="Close"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-400 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <!-- Counter -->
+      <p id="zoom-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-slate-400"></p>
+    </div>
+    <script src="assets/js/site.js" defer></script>
   </body>
 </html>

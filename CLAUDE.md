@@ -9,10 +9,9 @@ user-facing description.
 
 ## Current state
 
-- One-pager `index.html` built from the shared Kiro web design system. The CSS
-  (`css/style.css`) and the `KIRO:FOOTER` block are **propagated** from
-  `Kiro-HQ/web-shared/` via `propagate-web-shared.sh` — do not hand-edit them;
-  edit the canonical source and re-propagate.
+- One-pager `index.html` in the look of the Kiro website since 2026-12-31. `index.html`,
+  `css/`, `dist/` and `assets/js/` are **generated**: the source is
+  `~/KIRO-SPECIAL/small-websites/sites/kiro-discussions.html`, do not hand-edit them here.
 - Repo features: Discussions **on**; Issues / Wiki / Projects **off** to keep the
   surface focused. **Actions stays on** — GitHub Pages builds via the
   `pages-build-deployment` Actions workflow, so disabling Actions breaks the site

@@ -2,6 +2,16 @@
 
 All notable changes to this repo are documented here, newest first.
 
+## 2026.12.31
+
+### New look for the website
+
+**What Changed.** The page has the look of the Kiro website: dark and light, twelve accent colours and shorter text. The categories are the ones of today, with links: every KiroTux desktop has its own place, Polls and Show and tell are gone.
+
+**Technical Details.** `index.html`, `css/`, `dist/` and `assets/js/` are generated; the source is kept outside this repo.
+
+**Files Modified.** `index.html`, `css/style.css`, `dist/tailwind.css`, `assets/`
+
 ## 2026.05.30
 
 ### What Changed
